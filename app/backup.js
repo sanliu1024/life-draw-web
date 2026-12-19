@@ -1,5 +1,5 @@
 const nativeApp = window.Capacitor?.isNativePlatform()
-const endpoint = window.LIFE_DRAW_SYNC_ENDPOINT || (nativeApp ? 'https://life-draw-k7p32.featheryislet64.chatgpt.site/api/cards' : '/api/cards')
+const endpoint = '/api/cards'
 const linkKey = 'life-draw.sync.v1'
 const message = text => { el('status').textContent = text }
 const snapshot = () => JSON.stringify(cards)
@@ -34,7 +34,7 @@ function refreshSettings() {
   el('code').readOnly = !!link
   el('code').type = link ? 'password' : 'text'
   el('syncTitle').textContent = link ? '已连接个人卡包' : '跨设备同步'
-  el('syncHelp').textContent = link ? '持码人可以读写卡包，请妥善保管同步码。' : window.LIFE_DRAW_SYNC_ENDPOINT ? '跨设备同步需要能连接云端。网络不通时，请使用下方导出和导入功能迁移卡片。' : '首次使用请创建同步码，换设备时用同一个码连接。'
+  el('syncHelp').textContent = link ? '持码人可以读写卡包，请妥善保管同步码。' : '首次使用请创建同步码，换设备时用同一个码连接。'
   message(link ? '更改后点「立即同步」，再在另一台设备点一次。' : '备份文件仅包含卡片和完成记录。')
 }
 el('data').onclick = () => {
