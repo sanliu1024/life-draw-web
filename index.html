@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ff">
+<title>生活抽卡 · 下载与网页版</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#2c204e;background:radial-gradient(ellipse at top right,#e0d6ff,transparent 70%),#f7f5ff;font:16px/1.65 system-ui,sans-serif}
+main{margin:auto;max-width:960px;padding:6vh 24px 40px}
+header{display:flex;align-items:center;gap:12px;font-weight:750;font-size:21px}
+header img{border-radius:13px;width:44px}
+section{display:flex;align-items:center;justify-content:space-between;gap:42px;margin:7vh auto}
+h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.03em;line-height:1.3;margin:0}
+p{color:#635977;margin:14px 0 24px}
+a{display:block;text-decoration:none;font-weight:650;background:#6743cb;color:white;padding:14px 20px;margin:12px 0;border-radius:16px;text-align:center}
+.secondary{background:white;color:#5937b4;border:1px solid #d6cbf6}
+small{font-size:14px;color:#625681}
+aside{width:270px;flex:none;text-align:center;position:relative;background:linear-gradient(155deg,#966fff,#48279e);color:#ffe9a6;box-shadow:0 24px 50px #4b248633;border-radius:25px;border:6px solid white;outline:1px solid #ffe8ac;outline-offset:-18px;padding:34px 0;transform:rotate(8deg);margin-right:6%;font-size:25px}
+aside img{display:block;width:77%;margin:8px auto;border-radius:100%}
+details{border-top:1px solid #d9d2ee;padding:16px 0}
+summary{cursor:pointer;font-weight:650}
+@media(max-width:720px){main{max-width:480px;padding-top:28px}section{margin:36px 0;display:block}section{display:flex;flex-direction:column-reverse;gap:26px;text-align:center;margin:22px 0}
+aside{width:112px;border-radius:14px;font-size:13px;padding:8px;margin-right:0;border-width:3px;outline-offset:-8px}
+aside img{margin:2px auto}
+section>div{width:100%}
+h1{font-size:28px}
+section p{margin:8px 0 18px}
+header{justify-content:center}h1{font-size:32px}header{font-size:19px}}
+aside:before,aside:after{content:"";position:absolute;inset:-5px;border:3px solid white;border-radius:inherit;background:#af9afa;z-index:-1;transform:rotate(-17deg)}
+aside:after{inset:0;transform:none;background:linear-gradient(150deg,#957afa,#5533b6);border:1px solid #fbe3a1}
+aside{isolation:isolate;outline:none}
+a:active{transform:scale(.98)}
+@media(max-height:680px) and (max-width:720px){aside{display:none}}
+</style>
+<main>
+<header><img src="./app/192.png" alt="">生活抽卡</header>
+<section>
+<div>
+<h1>今天想做点什么？</h1>
+<p>把想吃、想看、想做的事放进卡包。<br>拿不定主意时，抽一张。</p>
+<div class="links"><a id="apk" href="./LifeDraw-1.2.1.apk" download>下载安卓安装包</a>
+<a id="open" class="secondary" href="./app/">打开网页版</a></div>
+<small>1.2.1 版 · 支持离线使用、备份还原及跨设备同步</small>
+</div>
+<aside aria-hidden="true">✦<img src="./app/512.png" alt="">✦</aside>
+</section>
+<details><summary>新版有哪些变化？</summary><p>点「存一张」添加卡片。抽卡后可以换一张或标记完成。在「我的卡包」中点圆圈完成，点卡片修改，左滑或点「•••」删除。操作后可以点「撤销」。</p></details>
+<details><summary>iPhone 如何添加到主屏幕？</summary><p>在 Safari 中打开网页版，点分享，选择「添加到主屏幕」。建议先从桌面图标打开一次，再开始存卡。浏览器和桌面版的数据可能分开保存。</p></details>
+<details><summary>安卓如何安装或更新？</summary><p>用系统浏览器下载 APK，打开文件，按手机提示允许安装。已有旧版时直接覆盖升级，卸载会清除本地卡片。</p></details>
+<details><summary>如何备份和换手机？</summary><p>打开「备份同步」导出文件，在新手机导入。网络能连接云端时，也可以创建个人同步码，在另一台设备连接。每次修改后先在原设备点「立即同步」，再到另一台设备同步。同步码可以读写卡包，请勿分享。</p></details>
+</main>
+<script>
+const openApp = document.getElementById('open')
+const android = /Android/i.test(navigator.userAgent)
+if (!android) {
+  openApp.classList.remove('secondary')
+  document.getElementById('apk').classList.add('secondary')
+  document.querySelector('.links').prepend(openApp)
+}
+if (/iPhone|iPad|iPod/.test(navigator.userAgent)) openApp.textContent = '在 Safari 中使用网页版'
+</script>
+</html>

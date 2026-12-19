@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f7ff">
+<title>生活抽卡</title>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./192.png">
+<link rel="stylesheet" href="./style.css">
+<body>
+<main>
+<header class="bar">
+<h1><img src="./192.png" alt="">生活抽卡</h1>
+<button id="data">备份同步</button>
+<button id="add">存一张</button>
+</header>
+<div id="filters"></div>
+<section id="draw">
+<div id="stage">
+<button id="card" aria-label="抽一张">
+<div id="back" aria-hidden="true">
+<div class="stars">✦　 ˚　 ✧</div>
+<div class="orbit"><div class="sun"><i></i></div></div>
+<div class="hills"></div>
+<div class="clouds"></div>
+<span class="seal">✧</span>
+</div>
+<div id="front" hidden><b id="kind"></b><strong id="result"></strong><small id="memo"></small></div>
+</button>
+</div>
+<p id="count" aria-live="polite"></p>
+<div class="actions">
+<button id="pick" class="primary">抽一张</button>
+<button hidden id="finish" class="primary">完成</button>
+
+</div>
+</section>
+<section hidden id="library">
+<div class="searchBox"><input type="search" id="search" placeholder="搜索标题或备注" aria-label="搜索标题或备注"></div>
+<div class="summary"><h2 id="summary"></h2><small id="total"></small></div>
+<div id="list"></div>
+</section>
+<nav aria-label="主导航">
+<button><span class="deckIcon"></span>抽卡</button>
+<button><span class="boxIcon"></span>我的卡包</button>
+<button><span class="doneIcon"></span>已完成</button>
+</nav>
+</main>
+<dialog id="editor">
+<form id="form">
+<header><h2 id="heading"></h2><button type="button" id="close" aria-label="关闭"></button></header>
+<label>标题<input required maxlength="48" placeholder="去江边骑车" id="title" autofocus></label>
+<label>分类<select id="category"></select></label>
+<label>备注（选填）<textarea rows="3" maxlength="160" placeholder="时间、地址，或一句给自己的话" id="note"></textarea></label>
+<div class="actions"><button id="saveCard" class="primary">存一张</button></div>
+</form>
+</dialog>
+<dialog id="settings">
+<header><h2>备份与同步</h2><button id="dismiss" aria-label="关闭"></button></header>
+<p id="stats"></p>
+<div class="actions"><button id="saveFile">导出备份</button><button id="restore">导入备份</button></div>
+<input type="file" id="file" hidden accept=".json,application/json">
+<h3 id="syncTitle">跨设备同步</h3>
+<p id="syncHelp">首次使用请创建同步码，换设备时用同一个码连接。持码人可以读写卡包。</p>
+<input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入个人同步码" aria-label="个人同步码">
+<div class="actions"><button id="connect">连接已有卡包</button><button id="create" class="primary">创建同步码</button></div>
+<div id="connected" hidden>
+<div class="actions"><button id="copy">复制同步码</button><button id="sync" class="primary">立即同步</button></div>
+<button id="unlink">断开本机同步</button>
+</div>
+<p id="status" role="status"></p>
+</dialog>
+<dialog id="conflict" aria-labelledby="conflictTitle">
+<h2 id="conflictTitle">两台设备都改过卡包</h2>
+<p>请选择要保留的版本。另一份将被覆盖，取消后可先导出本机备份。</p>
+<form method="dialog">
+<button id="localWins" value="upload"></button>
+<button id="cloudWins" value="download"></button>
+<button value="cancel" autofocus>取消</button>
+</form>
+</dialog>
+<dialog id="menu" aria-labelledby="menuTitle">
+<h2 id="menuTitle"></h2>
+<button id="menuEdit">编辑卡片</button>
+<button id="menuToggle"></button>
+<button id="remove">删除卡片</button>
+<button id="backMenu">取消</button>
+</dialog>
+<div id="toast" hidden><span role="status" id="notice"></span><button id="undo">撤销</button></div>
+<script src="./app.js"></script>
+<script>window.LIFE_DRAW_SYNC_ENDPOINT="https://life-draw-k7p32.featheryislet64.chatgpt.site/api/cards"</script>
+<script src="./backup.js"></script>
+</body></html>
